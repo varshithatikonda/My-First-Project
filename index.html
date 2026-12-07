@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Welcome | TableBook{% endblock %}
+{% block content %}<section class="hero"><p class="eyebrow">RESTAURANT RESERVATIONS MADE EASY</p><h1>Your table.<br>Ready when you are.</h1><p>Check table options, reserve a time, and manage your bookings online.</p>
+{% if session.get('user_id') %}<a class="btn" href="{{ url_for('dashboard') }}">Go to dashboard</a>{% else %}<a class="btn" href="{{ url_for('register') }}">Get started</a> <a class="btn secondary" href="{{ url_for('login') }}">Login</a>{% endif %}</section>
+<section class="features"><article><h3>Easy reservations</h3><p>Choose your date, time and guest count.</p></article><article><h3>Booking history</h3><p>View and cancel your reservations.</p></article><article><h3>Managed securely</h3><p>Separate customer, staff and admin access.</p></article></section>{% endblock %}

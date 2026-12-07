@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<div class="panel wide"><h1>Reserve a table</h1><form method="post" data-validate>
+<label>Booking date<input type="date" name="booking_date" min="{{ ('' ) }}" required></label>
+<label>Booking time<input type="time" name="booking_time" required></label><label>Number of guests<input type="number" name="guests" min="1" max="20" required></label>
+<label>Select table<select name="table_id" required><option value="">Choose a table</option>{% for t in tables %}<option value="{{ t.id }}">{{ t.table_number }} — seats {{ t.capacity }}</option>{% endfor %}</select></label>
+<button class="btn">Confirm booking</button></form></div>{% endblock %}
